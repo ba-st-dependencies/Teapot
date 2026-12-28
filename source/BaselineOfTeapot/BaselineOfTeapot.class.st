@@ -20,14 +20,7 @@ BaselineOfTeapot >> baseline: spec [
         package: 'Teapot-Pharo-Extensions' with: [ spec requires: 'Teapot-Core' ];
         package: 'Teapot-Tools' with: [ spec requires: 'Teapot-Core' ].
 
-      spec
-        for: #( #'pharo7.x' #'pharo8.x' #'pharo9.x' )
-        do: [ spec package: 'Teapot-Tests' with: [ spec requires: 'Teapot-Core' ] ].
-      spec
-        for: #( #'pharo10.x' #'pharo11.x' #'pharo12.x' #'pharo13.x' #'pharo14.x' )
-        do: [
-          spec package: 'Teapot-Tests' with: [ spec requires: #( 'Teapot-Core' 'Zinc-Zodiac' ) ] ].
-
+      spec package: 'Teapot-Tests' with: [ spec requires: #( 'Teapot-Core' 'Zinc-Zodiac' ) ].
       spec package: 'Teapot-Pharo-Tests' with: [
           spec requires:
             #( 'Teapot-Tests' 'Teapot-Pharo-Extensions' 'Teapot-Extensions' 'Teapot-Zinc-Extensions'
@@ -55,15 +48,15 @@ BaselineOfTeapot >> projectClass [
 { #category : 'baselines' }
 BaselineOfTeapot >> setUpDependencies: spec [
 
-	spec
-		baseline: 'NeoJSON' with: [
-			spec
-				repository: 'github://ba-st-dependencies/NeoJSON:v20';
-				loads: #( 'Deployment' )
-			];
-		baseline: 'ZincHTTPComponents' with: [ spec repository: 'github://svenvc/zinc' ];
-		project: 'Zinc-Zodiac' copyFrom: 'ZincHTTPComponents' with: [ spec loads: 'Zinc-Zodiac-Core' ].
-	spec
-		baseline: 'Buoy' with: [ spec repository: 'github://ba-st/Buoy:v8' ];
-		project: 'Buoy-Deployment' copyFrom: 'Buoy' with: [ spec loads: 'Deployment' ]
+  spec
+    baseline: 'NeoJSON' with: [
+        spec
+          repository: 'github://ba-st-dependencies/NeoJSON:v21';
+          loads: #( 'Deployment' )
+      ];
+    baseline: 'ZincHTTPComponents' with: [ spec repository: 'github://svenvc/zinc' ];
+    project: 'Zinc-Zodiac' copyFrom: 'ZincHTTPComponents' with: [ spec loads: 'Zinc-Zodiac-Core' ].
+  spec
+    baseline: 'Buoy' with: [ spec repository: 'github://ba-st/Buoy:v9' ];
+    project: 'Buoy-Deployment' copyFrom: 'Buoy' with: [ spec loads: 'Deployment' ]
 ]
